@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Card from "./components/Card";
 import "./App.css";
 
-const uniqueImages = [
+const uniqueImages: string[] = [
   "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
   "https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=800&q=80",
   "https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&w=800&q=80",
@@ -11,7 +11,7 @@ const uniqueImages = [
   "https://images.unsplash.com/photo-1495562569060-2eec283d3391?auto=format&w=800&q=80",
 ];
 
-function shuffleArray(arr) {
+function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -21,17 +21,16 @@ function shuffleArray(arr) {
 }
 
 export default function App() {
-  const [deck, setDeck] = useState(() =>
+  const [deck, setDeck] = useState<string[]>(() =>
     shuffleArray([...uniqueImages, ...uniqueImages])
   );
-  const [flipped, setFlipped] = useState(Array(12).fill(false));
-  const [selected, setSelected] = useState([]);
-  const [isChecking, setIsChecking] = useState(false);
+  const [flipped, setFlipped] = useState<boolean[]>(Array(12).fill(false));
+  const [selected, setSelected] = useState<number[]>([]);
+  const [isChecking, setIsChecking] = useState<boolean>(false);
+  const [attempts, setAttempts] = useState<number>(0);
+  const [matches, setMatches] = useState<number>(0);
 
-  const [attempts, setAttempts] = useState(0);
-  const [matches, setMatches] = useState(0);
-
-  const handleCardClick = (index) => {
+  const handleCardClick = (index: number) => {
     if (isChecking || flipped[index]) return;
 
     const newFlipped = [...flipped];
@@ -75,8 +74,8 @@ export default function App() {
 
   const allMatched = matches === uniqueImages.length;
 
-  const getPerformanceEmoji = () => {
-    if (attempts <= 12) return "🏆"; // perfect
+  const getPerformanceEmoji = (): string => {
+    if (attempts <= 12) return "🏆";
     if (attempts <= 18) return "😃";
     if (attempts <= 24) return "🙂";
     return "😅";
@@ -98,10 +97,13 @@ export default function App() {
 
       <div className="score-board">
         <p>Attempts: {attempts}</p>
-        <p>Matches: {matches} / {uniqueImages.length}</p>
+        <p>
+          Matches: {matches} / {uniqueImages.length}
+        </p>
         {allMatched && (
           <p className="final-score">
-            {getPerformanceEmoji()} Final Score: {matches} matches in {attempts} attempts!
+            {getPerformanceEmoji()} Final Score: {matches} matches in{" "}
+            {attempts} attempts!
           </p>
         )}
       </div>
